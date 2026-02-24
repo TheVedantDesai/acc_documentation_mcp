@@ -6,5 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.14.3",
+    "chromadb>=1.5.1",
     "markdownify>=1.2.2",
+    "tqdm>=4.67.3",
 ]
