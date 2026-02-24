@@ -26,7 +26,7 @@ $pythonCmd = $null
 foreach ($cmd in @("python", "python3", "py")) {
     try {
         $ver = & $cmd --version 2>&1
-        if ($ver -match "Python (\d+)\.(\d+)") {
+        if ($ver -match 'Python (\d+)\.(\d+)') {
             $major = [int]$Matches[1]
             $minor = [int]$Matches[2]
             if ($major -ge 3 -and $minor -ge 11) {
@@ -204,3 +204,6 @@ Write-Host @"
 "@ -ForegroundColor White
 Write-Host ""
 
+# Wait for User Input to Close
+Write-Host "Press any key to continue..."
+[void][System.Console]::ReadKey($true)
