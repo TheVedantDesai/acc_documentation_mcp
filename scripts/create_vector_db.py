@@ -49,7 +49,7 @@ def build_vector_db(docs_dir: str, db_path: str):
     documents = []
     metadatas = []
     ids = []
-    doc_counter = 0      # unique ID counter across all chunks
+    total_chunks = 0
     skipped = failed = 0
 
     # 4. Read files, chunk them, and batch-ingest into ChromaDB
@@ -72,14 +72,14 @@ def build_vector_db(docs_dir: str, db_path: str):
                 metadatas.append({
                     "source": filename,
                     "chunk": chunk_idx,          # which chunk within the file
-                    "total_chunks": len(chunks)  # useful for knowing if file was split
+                    "total_chunks_in_file": len(chunks)  # useful for knowing if file was split
                 })
-                ids.append(f"doc_{doc_counter}")
-                doc_counter += 1
+                ids.append(f"{filename}_chunk_{chunk_idx}")
+                total_chunks += 1
 
                 # Flush batch when full
                 if len(documents) >= BATCH_SIZE:
-                    collection.add(documents=documents, metadatas=metadatas, ids=ids)
+                    collection.upsert(documents=documents, metadatas=metadatas, ids=ids)
                     documents.clear()
                     metadatas.clear()
                     ids.clear()
@@ -90,9 +90,9 @@ def build_vector_db(docs_dir: str, db_path: str):
 
     # 5. Push any remaining chunks in the final partial batch
     if documents:
-        collection.add(documents=documents, metadatas=metadatas, ids=ids)
+        collection.upsert(documents=documents, metadatas=metadatas, ids=ids)
 
-    print(f"\nDone! {total_files} files → {doc_counter} chunks stored in: {db_path}")
+    print(f"\nDone! {total_files} files → {total_chunks} chunks stored in: {db_path}")
     print(f"     {skipped} skipped (empty) | {failed} failed")
 
 
