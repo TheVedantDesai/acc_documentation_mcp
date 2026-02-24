@@ -143,7 +143,7 @@ Write-Host "  Setup Complete!" -ForegroundColor Green
 Write-Host "=============================================" -ForegroundColor Cyan
 Write-Host ""
 
-$serverPath = (Join-Path $ScriptDir "server.py").Replace("\", "/")
+# $serverPath = (Join-Path $ScriptDir "server.py").Replace("\", "/")
 $scriptDirUnix = $ScriptDir.Replace("\", "/")
 
 Write-Host "To start the server manually:" -ForegroundColor Yellow
