@@ -1,12 +1,13 @@
 [project]
-name = "pythonscripts"
+name = "autodesk-docs-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server providing Autodesk Inventor & Vault API documentation via semantic search"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.14.3",
     "chromadb>=1.5.1",
     "markdownify>=1.2.2",
+    "mcp>=1.26.0",
     "tqdm>=4.67.3",
 ]

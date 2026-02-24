@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Large data folders (copy separately, don't commit to git)
+data/autodesk_vectordb/*
+data/_autodesk_docs/*
+data/chm_docs/*
+
+# Ignore .gitkeep files
+!data/autodesk_vectordb/.gitkeep
+!data/_autodesk_docs/.gitkeep
+!data/chm_docs/.gitkeep

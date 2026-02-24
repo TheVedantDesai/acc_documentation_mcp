@@ -93,8 +93,8 @@ def clean_autodesk_docs(input_folder, output_folder):
 
 
 if __name__ == "__main__":
-    # chm_docs/ is the extracted CHM folder at the workspace root
-    INPUT_DIR  = os.path.join(os.path.dirname(__file__), "..", "chm_docs")
-    OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "_autodesk_docs")
+    _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+    INPUT_DIR   = os.path.join(_SCRIPT_DIR, "..", "data", "chm_docs")
+    OUTPUT_DIR  = os.path.join(_SCRIPT_DIR, "..", "data", "_autodesk_docs")
 
     clean_autodesk_docs(INPUT_DIR, OUTPUT_DIR)

@@ -1,5 +1,5 @@
 import os, glob
-files = glob.glob('../_autodesk_docs/*.md')
+files = glob.glob('../data/_autodesk_docs/*.md')
 sizes = [os.path.getsize(f) for f in files]
 print(f'Total files: {len(files)}')
 print(f'Avg size: {sum(sizes)/len(sizes):.0f} bytes ({sum(sizes)/len(sizes)/1024:.1f} KB)')
